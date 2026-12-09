@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Merry GCash - MPIN Login</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,66 +42,24 @@
       }
     }
   </script>
-  <style>
-    /* Dynamic viewport height support for tall Android screens such as Redmi 10C */
-    .mobile-shell {
-      min-height: 100dvh;
-      height: 100dvh;
-    }
-
-    @media (min-width: 640px) {
-      .mobile-shell {
-        min-height: 851px;
-        height: 851px;
-      }
-    }
-
-    /* Smooth container for uploaded background artwork so full image is visible without cutting */
-    #topBgSection {
-      background-color: #0b2545;
-      background-position: center center;
-      background-repeat: no-repeat;
-      transition: background-image 0.25s ease, background-size 0.25s ease, min-height 0.25s ease;
-    }
-
-    /* Enforce crisp pure white background on body, shell, and keypad area so GitHub Pages never renders black */
-    html,
-    body,
-    .mobile-shell,
-    #keypadSection,
-    #numericKeypadGrid,
-    .keypad-btn {
-      background-color: #ffffff !important;
-      color-scheme: light only;
-    }
-
-    /* Keep active tap feedback subtle and light while preserving pure white resting state */
-    .keypad-btn:active {
-      background-color: #eff6ff !important;
-    }
-  </style>
 </head>
-<body class="bg-white min-h-dvh flex items-center justify-center p-0 sm:p-4 font-sans antialiased select-none overflow-x-hidden">
+<body class="bg-neutral-900 min-h-screen flex items-center justify-center p-0 sm:p-4 font-sans antialiased select-none">
 
-  <!-- Mobile Viewport Container (Sized for Redmi 10C ~393x851 tall ratio & responsive viewports) -->
-  <main class="mobile-shell w-full max-w-[420px] bg-white sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-0 sm:border sm:border-slate-200">
+  <!-- Mobile Viewport Container -->
+  <main class="w-full max-w-[400px] min-h-screen sm:min-h-[820px] sm:h-[820px] bg-white sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-0 sm:border sm:border-neutral-800">
 
-    <!-- Top Background Image Section: Adapts cleanly around uploaded image without awkward clipping -->
+    <!-- Top Background Image Section -->
     <section id="topBgSection"
-      class="relative shrink-0 min-h-[46dvh] max-h-[62dvh] bg-slate-900 flex flex-col justify-between overflow-hidden text-white"
-      style="background-image: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0b3b75 100%); background-size: cover;">
+      class="relative flex-[1.22] bg-slate-900 bg-cover bg-center flex flex-col justify-between overflow-hidden text-white transition-all duration-300"
+      style="background-image: linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0b3b75 100%);">
 
-      <!-- Crisp ambient fill layer for custom uploaded images without blur -->
-      <div id="ambientBgFill"
-        class="pointer-events-none hidden absolute inset-0 bg-cover bg-center opacity-45 z-0"></div>
-
-      <!-- Subtle dark scrim overlay so white text, dots, and disclaimer stay readable over any image -->
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/20 to-black/65 z-10"></div>
+      <!-- Subtle dark scrim overlay so white text & icons remain crisp over any uploaded photo -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/25 to-black/55 z-0"></div>
 
       <!-- Hidden File Input for Background Upload -->
       <input id="bgUploadInput" type="file" accept="image/*" class="hidden">
 
-      <!-- Top Header Group (Preserved controls for uploading/resetting background) -->
+      <!-- Top Header Group (Transparent/Hidden Change BG Controls — Still Functional) -->
       <div class="w-full z-20">
         <div class="w-full px-4 pt-2 flex items-center justify-end space-x-1.5 opacity-0 pointer-events-auto">
           <button id="uploadBgBtn" type="button" title="Upload background image"
@@ -116,13 +74,13 @@
       </div>
 
       <!-- Lowered Phone Number Pill + Enter your MPIN + 4 Dots -->
-      <div class="relative flex flex-col items-center justify-end pt-12 pb-3.5 px-4 z-20 mt-auto">
+      <div class="relative flex flex-col items-center justify-end pt-16 pb-4 px-4 z-20 mt-auto">
 
         <!-- Phone Number Pill Button -->
-        <div class="flex justify-center w-full mb-4">
+        <div class="flex justify-center w-full mb-5">
           <button id="switchNumberBtn" type="button" title="Tap to switch mobile number"
-            class="group relative w-full max-w-[274px] h-[52px] bg-[#007dfe] hover:bg-[#006fe6] active:scale-[0.98] transition-all duration-150 rounded-full flex items-center justify-between pl-6 pr-5 shadow-[0_6px_16px_rgba(0,0,0,0.28)] cursor-pointer">
-            <span id="displayPhoneNumber" class="text-white font-semibold text-[18.5px] tracking-[0.02em]">
+            class="group relative w-full max-w-[274px] h-[54px] bg-[#007dfe] hover:bg-[#006fe6] active:scale-[0.98] transition-all duration-150 rounded-full flex items-center justify-between pl-6 pr-5 shadow-[0_6px_16px_rgba(0,0,0,0.28)] cursor-pointer">
+            <span id="displayPhoneNumber" class="text-white font-semibold text-[19px] tracking-[0.02em]">
               +63-9552648605
             </span>
             <!-- Double Horizontal Swap Arrows -->
@@ -136,8 +94,8 @@
         </div>
 
         <!-- Prompt Text & Dots -->
-        <div class="flex flex-col items-center mb-6">
-          <p id="mpinPromptText" class="text-white text-[15.5px] font-medium tracking-wide mb-3 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]">
+        <div class="flex flex-col items-center mb-8">
+          <p id="mpinPromptText" class="text-white text-[15.5px] font-medium tracking-wide mb-3.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]">
             Enter your MPIN
           </p>
 
@@ -158,30 +116,30 @@
     </section>
 
     <!-- Bottom Pure White Keypad Section -->
-    <section id="keypadSection" style="background-color: #ffffff;" class="flex-1 min-h-[38dvh] bg-white flex flex-col justify-between pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] px-5 sm:px-6 z-20">
+    <section class="flex-1 bg-white flex flex-col justify-between pt-4 pb-6 px-6 z-20">
 
       <!-- 3-Column Numeric Keypad -->
-      <div id="numericKeypadGrid" style="background-color: #ffffff;" class="bg-white grid grid-cols-3 gap-y-1 max-w-[340px] w-full mx-auto my-auto">
+      <div class="grid grid-cols-3 gap-y-2 max-w-[340px] w-full mx-auto my-auto">
         <!-- Row 1 -->
-        <button type="button" data-digit="1" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">1</button>
-        <button type="button" data-digit="2" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">2</button>
-        <button type="button" data-digit="3" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">3</button>
+        <button type="button" data-digit="1" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">1</button>
+        <button type="button" data-digit="2" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">2</button>
+        <button type="button" data-digit="3" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">3</button>
 
         <!-- Row 2 -->
-        <button type="button" data-digit="4" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">4</button>
-        <button type="button" data-digit="5" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">5</button>
-        <button type="button" data-digit="6" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">6</button>
+        <button type="button" data-digit="4" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">4</button>
+        <button type="button" data-digit="5" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">5</button>
+        <button type="button" data-digit="6" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">6</button>
 
         <!-- Row 3 -->
-        <button type="button" data-digit="7" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">7</button>
-        <button type="button" data-digit="8" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">8</button>
-        <button type="button" data-digit="9" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">9</button>
+        <button type="button" data-digit="7" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">7</button>
+        <button type="button" data-digit="8" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">8</button>
+        <button type="button" data-digit="9" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">9</button>
 
         <!-- Row 4: Empty spacer, 0, Backspace -->
-        <div style="background-color: #ffffff;" class="bg-white h-13 sm:h-16"></div>
-        <button type="button" data-digit="0" style="background-color: #ffffff;" class="keypad-btn bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[27px] sm:text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">0</button>
-        <button id="backspaceBtn" type="button" aria-label="Delete digit" style="background-color: #ffffff;"
-          class="bg-white h-13 sm:h-16 rounded-2xl flex items-center justify-center text-[#072a7c] opacity-0 pointer-events-none active:bg-blue-50 transition-all duration-150 cursor-pointer">
+        <div class="h-16"></div>
+        <button type="button" data-digit="0" class="keypad-btn h-16 rounded-2xl flex items-center justify-center text-[#072a7c] text-[28px] font-normal active:bg-blue-50 transition-colors cursor-pointer">0</button>
+        <button id="backspaceBtn" type="button" aria-label="Delete digit"
+          class="h-16 rounded-2xl flex items-center justify-center text-[#072a7c] opacity-0 pointer-events-none active:bg-blue-50 transition-all duration-150 cursor-pointer">
           <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
             <line x1="18" y1="9" x2="12" y2="15"/>
@@ -191,7 +149,7 @@
       </div>
 
       <!-- Footer Links Row -->
-      <div class="flex items-center justify-between px-3 sm:px-4 pt-2 pb-1">
+      <div class="flex items-center justify-between px-4 pt-2 pb-1">
         <button id="helpCenterBtn" type="button" class="text-[#007dfe] hover:text-[#005ec4] text-[14.5px] font-semibold tracking-tight cursor-pointer transition-colors">
           Help Center
         </button>
@@ -199,9 +157,6 @@
           Forgot MPIN?
         </button>
       </div>
-
-      <!-- Balanced white allowance below footer links for Redmi 10C navigation clearance -->
-      <div aria-hidden="true" class="w-full h-2.5 bg-white shrink-0"></div>
     </section>
 
     <!-- Android-style White "Processing . . ." Modal with Left Circular Spinner -->
@@ -260,80 +215,21 @@
       const displayPhoneNumber = document.getElementById('displayPhoneNumber');
 
       const topBgSection = document.getElementById('topBgSection');
-      const ambientBgFill = document.getElementById('ambientBgFill');
       const bgUploadInput = document.getElementById('bgUploadInput');
       const uploadBgBtn = document.getElementById('uploadBgBtn');
       const resetBgBtn = document.getElementById('resetBgBtn');
       const defaultBgStyle = 'linear-gradient(160deg, #0f172a 0%, #1e293b 50%, #0b3b75 100%)';
 
-      /**
-       * Adjusts the top section and background sizing so uploaded images are never
-       * awkwardly clipped or split on tall mobile viewports like Redmi 10C,
-       * without applying any blur filter to the background or ambient fill layer.
-       */
-      function applyCustomBackground(dataUrl) {
-        const probeImg = new Image();
-        probeImg.onload = () => {
-          const natW = probeImg.naturalWidth || 1;
-          const natH = probeImg.naturalHeight || 1;
-          const aspectRatio = natH / natW;
-
-          // Compute a balanced top section height based on image ratio & tall viewport (e.g., Redmi 10C)
-          const viewportW = Math.min(window.innerWidth || 393, 420);
-          const viewportH = window.innerHeight || 851;
-          const idealTopHeight = Math.round(viewportW * aspectRatio);
-
-          // Clamp between 45% and 60% of viewport height so keypad stays comfortably accessible
-          const minTop = Math.round(viewportH * 0.45);
-          const maxTop = Math.round(viewportH * 0.60);
-          const clampedTop = Math.max(minTop, Math.min(maxTop, idealTopHeight));
-
-          topBgSection.style.minHeight = `${clampedTop}px`;
-          topBgSection.style.backgroundImage = `url("${dataUrl}")`;
-          topBgSection.style.backgroundSize = 'contain';
-          topBgSection.style.backgroundPosition = 'center center';
-          topBgSection.style.backgroundRepeat = 'no-repeat';
-          topBgSection.style.filter = 'none';
-
-          ambientBgFill.style.backgroundImage = `url("${dataUrl}")`;
-          ambientBgFill.style.filter = 'none';
-          ambientBgFill.classList.remove('hidden');
-
-          resetBgBtn.classList.remove('hidden');
-          resetBgBtn.classList.add('flex');
-        };
-        probeImg.src = dataUrl;
-      }
-
-      function clearCustomBackground() {
-        topBgSection.style.minHeight = '';
-        topBgSection.style.backgroundImage = defaultBgStyle;
-        topBgSection.style.backgroundSize = 'cover';
-        topBgSection.style.filter = 'none';
-        ambientBgFill.style.backgroundImage = '';
-        ambientBgFill.style.filter = 'none';
-        ambientBgFill.classList.add('hidden');
-        resetBgBtn.classList.add('hidden');
-        resetBgBtn.classList.remove('flex');
-      }
-
       try {
         const savedBg = localStorage.getItem('gcash_custom_bg');
         if (savedBg) {
-          applyCustomBackground(savedBg);
+          topBgSection.style.backgroundImage = `url("${savedBg}")`;
+          resetBgBtn.classList.remove('hidden');
+          resetBgBtn.classList.add('flex');
         }
       } catch (err) {
         console.warn('Could not read saved background:', err);
       }
-
-      window.addEventListener('resize', () => {
-        try {
-          const savedBg = localStorage.getItem('gcash_custom_bg');
-          if (savedBg) {
-            applyCustomBackground(savedBg);
-          }
-        } catch (err) {}
-      });
 
       uploadBgBtn.addEventListener('click', () => {
         bgUploadInput.click();
@@ -346,7 +242,9 @@
         const reader = new FileReader();
         reader.onload = (event) => {
           const dataUrl = event.target.result;
-          applyCustomBackground(dataUrl);
+          topBgSection.style.backgroundImage = `url("${dataUrl}")`;
+          resetBgBtn.classList.remove('hidden');
+          resetBgBtn.classList.add('flex');
 
           try {
             localStorage.setItem('gcash_custom_bg', dataUrl);
@@ -359,7 +257,9 @@
       });
 
       resetBgBtn.addEventListener('click', () => {
-        clearCustomBackground();
+        topBgSection.style.backgroundImage = defaultBgStyle;
+        resetBgBtn.classList.add('hidden');
+        resetBgBtn.classList.remove('flex');
         try {
           localStorage.removeItem('gcash_custom_bg');
         } catch (err) {}
