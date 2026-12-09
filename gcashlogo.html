@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCash - Splash Screen</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            gcashSplashBlue: '#0c70f2',
+          },
+          keyframes: {
+            fadeScale: {
+              '0%': { opacity: '0', transform: 'scale(0.94)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          },
+          animation: {
+            fadeScale: 'fadeScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-neutral-900 min-h-screen flex items-center justify-center p-0 sm:p-4 font-sans antialiased select-none">
+
+  <!-- Mobile Viewport Container -->
+  <main class="w-full max-w-[400px] min-h-screen sm:min-h-[820px] sm:h-[820px] bg-[#0c70f2] sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col justify-between relative border-0 sm:border sm:border-neutral-800 text-white">
+
+    <!-- Hidden File Input for Quick Image Preview -->
+    <input id="splashImgInput" type="file" accept="image/*" class="hidden">
+
+   
+
+    <!-- Transparent but Functional Change Image Trigger -->
+    <div class="w-full px-4 pt-1 flex justify-end z-20">
+      <button id="changeSplashImgBtn" type="button" aria-label="Change image"
+        class="opacity-0 pointer-events-auto flex items-center space-x-1 bg-transparent text-transparent text-[11px] font-medium px-2.5 py-1 rounded-full cursor-pointer">
+        <span>Change Image</span>
+      </button>
+    </div>
+
+    <!-- Center Image Slot -->
+    <section class="flex-1 flex flex-col items-center justify-center px-4 pb-6 animate-fadeScale">
+      <div class="flex items-center justify-center">
+        <img id="splashCustomImg"
+          src="splash.JPG"
+          alt="Splash Logo"
+          class="w-44 h-44 object-contain rounded-2xl">
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // PALITAN ITO NG FILENAME NG SUSUNOD MONG HTML PAGE (hal. 'mpin.html' o 'login.html')
+      const NEXT_HTML_FILE = 'gcash_balance.html';
+
+      const splashImgInput = document.getElementById('splashImgInput');
+      const changeSplashImgBtn = document.getElementById('changeSplashImgBtn');
+      const splashCustomImg = document.getElementById('splashCustomImg');
+
+      // Auto-redirect pagkatapos ng 2 seconds (2000ms)
+      let redirectTimer = setTimeout(() => {
+        window.location.href = NEXT_HTML_FILE;
+      }, 2000);
+
+      // I-reset ang 2-second timer kung pinindot ang transparent trigger
+      changeSplashImgBtn.addEventListener('click', () => {
+        clearTimeout(redirectTimer);
+        splashImgInput.click();
+      });
+
+      splashImgInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            splashCustomImg.src = event.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+        splashImgInput.value = '';
+
+        // Ituloy ulit ang 2-second countdown pagkatapos pumili ng image
+        redirectTimer = setTimeout(() => {
+          window.location.href = NEXT_HTML_FILE;
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
