@@ -23,20 +23,20 @@
     style="background-image: url('balance.jpg');"
   >
 
-    <!-- Transparent Balance Banner (Walang gradient box o linya) -->
+    <!-- Blue Balance Banner -->
     <div 
       id="balance-banner"
-      class="bg-transparent absolute top-[15.2%] left-[3.4%] right-[3.4%] h-[7.5%] px-4 text-white flex items-center justify-between"
+      class="absolute top-[15.2%] left-[3.4%] right-[3.4%] h-[7.5%] bg-gradient-to-r from-[#0055d4] via-[#0074e8] to-[#5db5ff] px-4 text-white flex items-center justify-between border-0"
     >
       <div>
-        <!-- Editable Peso Symbol + Editable Number -->
+        <!-- Editable Peso Symbol + Editable Number (Walang border/underline) -->
         <div class="text-[22px] font-semibold tracking-[-0.02em] leading-tight flex items-center gap-1">
           <span class="font-normal">₱</span>
           <span
             id="balance-amount"
             contenteditable="true"
             spellcheck="false"
-            class="outline-none px-0.5 rounded-xs cursor-text"
+            class="outline-none border-0 focus:border-0 px-0.5 rounded-xs cursor-text"
             title="Click to edit amount"
           >9573.93</span>
         </div>
@@ -45,7 +45,7 @@
       <!-- + Cash In Button on the Right -->
       <button type="button"
         style="background-color: #ffffff; color: #0062d6; color-scheme: light only;"
-        class="bg-white text-[#0062d6] hover:bg-slate-50 active:scale-95 transition font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1 shrink-0 cursor-pointer">
+        class="bg-white text-[#0062d6] hover:bg-slate-50 active:scale-95 transition font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1 shrink-0 cursor-pointer border-0">
         <span class="text-sm font-medium leading-none text-[#0062d6]" style="color: #0062d6;">+</span>
         <span class="text-[#0062d6]" style="color: #0062d6;">Cash In</span>
       </button>
