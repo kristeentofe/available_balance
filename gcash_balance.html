@@ -16,14 +16,18 @@
 </head>
 <body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 sm:p-4 antialiased">
 
-  <!-- Phone Frame with Screenshot Background -->
+  <!-- Phone Frame Container (Naka-hide muna para sabay lumabas ang lahat) -->
   <div
-    class="w-full max-w-[412px] aspect-[9/19.5] sm:rounded-[34px] bg-cover bg-center bg-no-repeat shadow-2xl overflow-hidden relative select-none"
+    id="phone-frame"
+    class="opacity-0 transition-opacity duration-300 w-full max-w-[412px] aspect-[9/19.5] sm:rounded-[34px] bg-cover bg-center bg-no-repeat shadow-2xl overflow-hidden relative select-none"
     style="background-image: url('balance.jpg');"
   >
 
-    <!-- Blue Balance Banner with Soft Faded Gradient -->
-    <div class="absolute top-[15.2%] left-[3.4%] right-[3.4%] h-[7.5%] bg-gradient-to-r from-[#0055d4] via-[#0074e8] to-[#5db5ff] px-4 text-white flex items-center justify-between">
+    <!-- Blue Balance Banner -->
+    <div 
+      id="balance-banner"
+      class="absolute top-[15.2%] left-[3.4%] right-[3.4%] h-[7.5%] bg-gradient-to-r from-[#0055d4] via-[#0074e8] to-[#5db5ff] px-4 text-white flex items-center justify-between"
+    >
       <div>
         <!-- Editable Peso Symbol + Editable Number -->
         <div class="text-[22px] font-semibold tracking-[-0.02em] leading-tight flex items-center gap-1">
@@ -39,19 +43,19 @@
       </div>
 
       <!-- + Cash In Button on the Right -->
-
       <button type="button"
-  style="background-color: #ffffff; color: #0062d6; color-scheme: light only;"
-  class="bg-white text-[#0062d6] hover:bg-slate-50 active:scale-95 transition font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1 shrink-0 cursor-pointer">
-  <span class="text-sm font-medium leading-none text-[#0062d6]" style="color: #0062d6;">+</span>
-  <span class="text-[#0062d6]" style="color: #0062d6;">Cash In</span>
-</button>
+        style="background-color: #ffffff; color: #0062d6; color-scheme: light only;"
+        class="bg-white text-[#0062d6] hover:bg-slate-50 active:scale-95 transition font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-xs flex items-center gap-1 shrink-0 cursor-pointer">
+        <span class="text-sm font-medium leading-none text-[#0062d6]" style="color: #0062d6;">+</span>
+        <span class="text-[#0062d6]" style="color: #0062d6;">Cash In</span>
+      </button>
     </div>
 
   </div>
 
   <script>
     const balanceEl = document.getElementById('balance-amount');
+    const phoneFrameEl = document.getElementById('phone-frame');
 
     // Prevent line breaks when pressing Enter while editing
     balanceEl.addEventListener('keydown', (e) => {
@@ -60,6 +64,19 @@
         balanceEl.blur();
       }
     });
+
+    // Hintayin munang ma-load ang background bago ipakita ang buong frame nang sabay
+    const bgImg = new Image();
+    bgImg.src = 'balance.jpg';
+    
+    const showAll = () => {
+      phoneFrameEl.classList.remove('opacity-0');
+    };
+
+    bgImg.onload = showAll;
+    // Fallback sakaling naka-cache na ang image o may error sa pag-load
+    if (bgImg.complete) showAll();
+    bgImg.onerror = showAll;
   </script>
 </body>
 </html>
